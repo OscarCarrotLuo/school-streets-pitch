@@ -1,15 +1,15 @@
 # School Streets: what to say
 
-Oscar Luo, Chenyan Zhao, Xuanyu Zhou and Terry Xu. The pitch is slides 1 to 18, 751 words, about 5:00 at an easy pace, in four parts, one speaker each. Write a name next to each part. Each part ends where the next speaker's first sentence picks up the story, so no extra handover line is needed. Slides 19 to 27 are backup for questions, and each one is listed under the part whose speaker should answer it.
+Oscar Luo, Chenyan Zhao, Xuanyu Zhou and Terry Xu. The pitch is slides 1 to 18, 755 words, about 5:01 at an easy pace, in four parts, one speaker each. Write a name next to each part. Each part ends where the next speaker's first sentence picks up the story, so no extra handover line is needed. Slides 19 to 27 are backup for questions, and each one is listed under the part whose speaker should answer it.
 
 Arrow keys or space turn the page, N shows these notes on screen, F goes full screen, and hovering a dot at the bottom names its slide.
 
 | Part | Slides | What it covers | Words | Time | Starts at |
 |---|---|---|---:|---:|---:|
 | 1 | 1–5 | The problem and next year's forecast | 208 | 1:23 | 0:00 |
-| 2 | 6–10 | How the city decides today, and our model | 192 | 1:17 | 1:23 |
-| 3 | 11–14 | What the forecast finds | 158 | 1:03 | 2:40 |
-| 4 | 15–18 | How the city uses it, and who wins and who pays | 193 | 1:17 | 3:43 |
+| 2 | 6–10 | Data cleaning, street context and model training | 196 | 1:18 | 1:23 |
+| 3 | 11–14 | What the forecast finds | 158 | 1:03 | 2:41 |
+| 4 | 15–18 | How the city uses it, and who wins and who pays | 193 | 1:17 | 3:44 |
 
 ## Part 1 · The problem and next year's forecast
 
@@ -30,32 +30,32 @@ Pedestrian crashes are far more common: about 163 next year. Logan Square, Cobbs
 **5 · KSI**
 And the worst outcome: about 49 crashes that kill or seriously injure someone, close to the 51 we saw in 2025. Hunting Park, Logan Square and Olney carry the most, and the highest single street is West Girard Avenue at High School of the Future.
 
-*Hand over. Next speaker opens slide 6 with "How does the city decide today?"*
+*Hand over. Next speaker opens slide 6 with "You’ve seen where we expect crashes."*
 
-## Part 2 · How the city decides today, and our model
+## Part 2 · Data cleaning, street context and model training
 
-Slides 6–10 · about 1:17 · starts at 1:23 · Speaker: ______
+Slides 6–10 · about 1:18 · starts at 1:23 · Speaker: ______
 
-**6 · Today**
-How does the city decide today? It counts five years of school-hour crashes within 800 feet of each school: serious injuries, pedestrian crashes and speeding. The final list was edited by hand.
+**6 · Data cleaning**
+You’ve seen where we expect crashes. Here’s how we prepared the data. We used one source per year and dropped records with bad locations. We kept weekdays from seven to four to cover the school day, and skipped July and August for summer break.
 
-**7 · Coverage**
-A count also leaves most of the city blank. In 2021 to 2025, 330 of 456 school zones had no serious school-hour crash, so a count scores them all zero. The forecast gives every zone and every street a number.
+**7 · One street**
+Here’s Stetson Middle School. We used eight hundred feet because Philadelphia used that distance in its school-zone study. We kept the parts of the streets along the campus within that distance, then matched crashes to each street.
 
-**8 · One street**
-So we rank streets, not schools. One row is one street that fronts one campus, about the legal zone. Stetson Middle School becomes five rows, and 14 of its 19 school-hour crashes are on East Allegheny Avenue.
+**8 · Beyond 800 ft**
+Students also walk beyond that buffer. We used the same years and school hours on both sides. At 113 campuses, none of the three crash types was reported inside. At 94 of those campuses, at least one was reported in the outer ring. These five dots show the crashes in Kensington High School’s outer ring.
 
 **9 · Context**
-What predicts next year? A street's own past is not enough: with only its own history, the AUC for serious crashes falls from 0.80 to 0.55. Crashes nearby, on the school's other streets and in a ring around it, and the type of road do the work.
+So we added nearby crashes and road features. For serious crashes, AUC went from point five five with street history and year effects to point eight with those extra inputs.
 
 **10 · Forecast**
-We fit three Poisson regressions, one each for pedestrian, speeding and serious-injury crashes. Trained on 2016 to 2022 and tested on 2023 to 2025, each separates next year's crash streets with an AUC of about 0.80.
+We trained three Poisson models on 2016 to 2022, one for each crash type. We tested on 2023 to 2025, then trained again through 2025 to make the 2026 forecasts.
 
 *Hand over. Next speaker opens slide 11 with "Adding the three forecasts gives each street one danger score."*
 
 ## Part 3 · What the forecast finds
 
-Slides 11–14 · about 1:03 · starts at 2:40 · Speaker: ______
+Slides 11–14 · about 1:03 · starts at 2:41 · Speaker: ______
 
 **11 · Top ten**
 Adding the three forecasts gives each street one danger score. Six of the ten most dangerous school streets for 2026 are on Broad Street, and the top ten percent of streets carry 43 percent of the expected danger.
@@ -73,7 +73,7 @@ The road matters most. Major arterials are 11 percent of school streets but two 
 
 ## Part 4 · How the city uses it, and who wins and who pays
 
-Slides 15–18 · about 1:17 · starts at 3:43 · Speaker: ______
+Slides 15–18 · about 1:17 · starts at 3:44 · Speaker: ______
 
 **15 · Use it**
 How can the city use this? Refit and publish the list every January. Put police and crossing guards on the top streets at arrival and dismissal. Alert parents and map safer routes. Fund more school buses where walking is most dangerous. And add speed cameras, which state law now allows.
